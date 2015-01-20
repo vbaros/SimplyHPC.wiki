@@ -14,7 +14,7 @@ The **ServiceDefinition.csdef** (see HPCWorkerRole Project\bin) contains a list 
 **Please note that disabling Firewall can pose a serious threat to your security policies, we do it here only for demonstration purposes to simplify the tutorial.**
      
     <Startup>
-      <!--TODO: ONLY FOR TEST - disable all firewall ... needs to be redone for production-->
+      <!--ONLY FOR TESTING PURPOSES ... needs to be removed for production-->
       <Task commandLine="Startup\DisableFirewall.cmd" taskType="simple" executionContext="elevated"></Task>
       <Task commandLine="Startup\MSMPISetup.exe -unattend -force -minimal" taskType="simple" executionContext="elevated"></Task>
       <Task commandLine="Startup\installservices.bat" taskType="simple" executionContext="elevated"></Task>
@@ -27,12 +27,7 @@ The **ServiceDefinition.csdef** (see HPCWorkerRole Project\bin) contains a list 
     </ServiceDefinition>
 
 
-First, declare the application to be launched. Here is an example of such declaration
-
-See In the script header initialize the following variables.
-
-2. declare the configuration file
-dfd
+Next, an application should be declared. A script SubmitAzureJob.ps1 contains such a declaration
 
 `$XMLConfigurationPath	  = 'AzureConfigurationActive.xml'`   
 `$pathToDeploymentTemplate = 'd:\installationpath\SimplyHPC\HpcWorkerRole\bin\Debug\'`
@@ -44,3 +39,5 @@ dfd
 `$jobDataDirectory   = 'd:\MicrosoftHPC\Tools\PETScRun' `     
 `$jobExecutable      = 'petsc-solver.exe' `
 `$jobParameters      = '-fin nordborg.sbaij -mat_type mpisbaij -ksp_max_it 200 -log_summary summary.txt  -ksp_final_residual -ksp_converged_reason' `
+
+The script can be executed from PowerShell.
