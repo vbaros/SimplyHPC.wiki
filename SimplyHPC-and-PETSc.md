@@ -1,6 +1,6 @@
 ### PETSc
 
-**SubmitAzureJob.ps1** (d:\installationpath\SimplyHPC\Powershell.scripts) is an example script that automatizes deployment and running PETSc.
+[**SubmitAzureJob.ps1**] (https://github.com/vbaros/SimplyHPC/blob/master/Powershell.scripts/SubmitAzureJob.ps1) is an example script that automatizes deployment and running PETSc.
 
 The Portable Extensible Toolkit for Scientific Computing (PETSc) from Argonne National Laboratory is a well known tool for parallel linear algebra. It contains classes for distributed vectors and matrices and a large number of algorithms for eigenvalues, singular value decomposition, and solving linear systems of equations. The PETSc library has been used in numerous research and software projects.
 
@@ -27,7 +27,7 @@ The **ServiceDefinition.csdef** (see HPCWorkerRole Project\bin) contains a list 
     </ServiceDefinition>
 
 
-Next, an application should be declared. A script SubmitAzureJob.ps1 contains such a declaration
+Next, PETSc should be declared. A [SubmitAzureJob.ps1](https://github.com/vbaros/SimplyHPC/blob/master/Powershell.scripts/SubmitAzureJob.ps1) script contains an example of such a declaration.
 
 `$XMLConfigurationPath	  = 'AzureConfigurationActive.xml'`   
 `$pathToDeploymentTemplate = 'd:\installationpath\SimplyHPC\HpcWorkerRole\bin\Debug\'`
@@ -40,4 +40,5 @@ Next, an application should be declared. A script SubmitAzureJob.ps1 contains su
 `$jobExecutable      = 'petsc-solver.exe' `
 `$jobParameters      = '-fin nordborg.sbaij -mat_type mpisbaij -ksp_max_it 200 -log_summary summary.txt  -ksp_final_residual -ksp_converged_reason' `
 
+Here, we execute `petsc-solver.exe` on three Large instances with a set of $jobParameters. The script creates a new Azure Service, executes PETSc with MPI in the petsc2 cluster and download the results after the job has finished.
 The script can be executed from PowerShell.
