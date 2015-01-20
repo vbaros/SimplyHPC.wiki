@@ -1,1 +1,1 @@
-[Microsoft Innovation Center Rapperswil](http://msic.ch)
+Copyright (C) [Microsoft Innovation Center Rapperswil](http://msic.ch)
