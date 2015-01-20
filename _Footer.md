@@ -1,0 +1,1 @@
+[Microsoft Innovation Center Rapperswil](msic.ch)
